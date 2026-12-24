@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="NOVA STORE — Thoughtfully selected essentials for modern living. A responsive mini e-commerce application built with HTML5, CSS3, and Vanilla JavaScript."
+  />
+  <title>NOVA STORE — Modern Essentials</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181715'/%3E%3Cpath d='M16 5l2.8 8.2L27 16l-8.2 2.8L16 27l-2.8-8.2L5 16l8.2-2.8L16 5z' fill='%23faf9f6'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/products.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to products</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcement">
+    <p>Complimentary delivery on orders of <strong>&#8377;500</strong> and above &middot; &#8377;40 flat fee below &#8377;500</p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="NOVA STORE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+        </span>
+        <span class="brand-name">NOVA STORE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#categories" class="nav-link">Categories</a>
+      </nav>
+
+      <div class="nav-actions">
+        <form class="nav-search" id="nav-search-form" role="search" aria-label="Search products">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            type="search"
+            id="nav-search-input"
+            class="nav-search-input"
+            placeholder="Search products..."
+            aria-label="Search products by name"
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear-btn" id="nav-search-clear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="cart-trigger"
+          id="cart-toggle-btn"
+          aria-label="Open shopping cart"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7z" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+          </svg>
+          <span class="cart-trigger-label">Cart</span>
+          <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <form class="mobile-search" id="mobile-search-form" role="search" aria-label="Search products on mobile">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            type="search"
+            id="mobile-search-input"
+            class="mobile-search-input"
+            placeholder="Search products..."
+            aria-label="Search products"
+            autocomplete="off"
+          />
+        </form>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#shop" class="mobile-nav-link">Shop</a>
+          <a href="#categories" class="mobile-nav-link">Categories</a>
+          <button type="button" class="mobile-nav-link mobile-cart-link" id="mobile-cart-btn">
+            Shopping Cart <span id="mobile-cart-count">(0)</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Curated Edition &middot; 2026</span>
+          <h1 id="hero-heading" class="hero-title">
+            Discover Your Next Favourite.
+          </h1>
+          <p class="hero-subtitle">
+            Thoughtfully selected essentials for modern living. Explore quality products at prices you&rsquo;ll love.
+          </p>
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-primary btn-lg">
+              Explore Collection
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#categories" class="btn btn-secondary btn-lg">View Categories</a>
+          </div>
+
+          <dl class="hero-stats" aria-label="Store highlights">
+            <div>
+              <dt>Products</dt>
+              <dd id="hero-product-count">12</dd>
+            </div>
+            <div>
+              <dt>Free Delivery</dt>
+              <dd>&#8377;500+</dd>
+            </div>
+            <div>
+              <dt>Avg. Rating</dt>
+              <dd>4.7 / 5</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              src="assets/images/hero.jpg"
+              alt="Curated still life of NOVA STORE wireless headphones, titanium smartwatch, desk lamp, and everyday essentials"
+              class="hero-image"
+              id="hero-image"
+            />
+          </div>
+          <div class="hero-floating-card" aria-hidden="true">
+            <span class="floating-dot"></span>
+            <div>
+              <strong>Ready to ship</strong>
+              <p>Persisted cart &middot; Instant demo checkout</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Values Strip -->
+    <section class="values-strip" aria-label="Shopping benefits">
+      <div class="container values-grid">
+        <div class="value-item">
+          <span class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="14" height="10" rx="1.5" />
+              <path d="M16 10h3.5l2.5 3v4h-6V10z" />
+              <circle cx="6.5" cy="18" r="2" />
+              <circle cx="17.5" cy="18" r="2" />
+            </svg>
+          </span>
+          <div>
+            <h3>Smart Delivery Pricing</h3>
+            <p>Free delivery at &#8377;500+ or flat &#8377;40 below &#8377;500.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l7 4v6c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-4z" />
+              <polyline points="9 12 11 14 15.5 9.5" />
+            </svg>
+          </span>
+          <div>
+            <h3>Safe Demo Checkout</h3>
+            <p>Preview orders freely without real payment data.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </span>
+          <div>
+            <h3>Persistent Cart</h3>
+            <p>Your selections stay saved across page refreshes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories-section" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Browse by Department</span>
+            <h2 id="categories-heading" class="section-title">Shop Categories</h2>
+          </div>
+          <p class="section-description">
+            Jump straight into curated essentials tailored for your desk, commute, and daily rhythm.
+          </p>
+        </div>
+
+        <div class="categories-grid" id="categories-grid" aria-live="polite">
+          <!-- Category tiles rendered dynamically from products array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section class="section shop-section" id="shop" aria-labelledby="shop-heading">
+      <div class="container">
+        <div class="section-header shop-header">
+          <div>
+            <span class="section-kicker">Full Collection</span>
+            <h2 id="shop-heading" class="section-title">Featured Essentials</h2>
+          </div>
+          <p class="results-summary" id="results-summary" aria-live="polite">
+            Showing 12 of 12 products
+          </p>
+        </div>
+
+        <!-- Toolbar: Category Filters + Search + Sort -->
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter products by category">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="inline-search">
+              <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <input
+                type="search"
+                id="catalog-search-input"
+                placeholder="Filter by name..."
+                aria-label="Filter catalog products by name"
+                autocomplete="off"
+              />
+            </div>
+
+            <label class="sort-control" for="sort-select">
+              <span class="sort-label">Sort</span>
+              <select id="sort-select" aria-label="Sort products">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Top Rated</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dynamic Product Grid (populated solely by JavaScript) -->
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+        <!-- Empty Search / Filter State -->
+        <div class="empty-catalog" id="empty-catalog" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              <line x1="8.5" y1="11" x2="13.5" y2="11" />
+            </svg>
+          </div>
+          <h3>No matching products found</h3>
+          <p id="empty-catalog-text">Try a different keyword or clear your selected category filter.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+          </span>
+          <span class="brand-name">NOVA STORE</span>
+        </a>
+        <p class="footer-copy">
+          Thoughtfully curated technology and everyday essentials. Built as an InternCircle Project 05 interactive mini e-commerce showcase.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop Collection</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><button type="button" class="footer-link-btn" id="footer-cart-btn">Open Cart</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Pricing Policy</h3>
+        <ul class="footer-list footer-info-list">
+          <li>Below &#8377;500: &#8377;40 delivery fee</li>
+          <li>&#8377;500 &amp; above: Free delivery</li>
+          <li>Empty cart: &#8377;0 delivery fee</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Project Notice</h3>
+        <p class="footer-disclaimer">
+          This application is a frontend demonstration. Product catalog items are fictional, cart data stays in your browser&rsquo;s LocalStorage, and no real payments or orders are processed.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NOVA STORE &middot; InternCircle Full Stack Web Development Project 05</p>
+      <p>Vanilla HTML5 &middot; CSS3 &middot; JavaScript (ES6+)</p>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer Backdrop -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Your Cart</h2>
+        <p class="cart-item-count-text" id="cart-item-count-text">0 items</p>
+      </div>
+      <button type="button" class="icon-btn" id="cart-close-btn" aria-label="Close shopping cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Delivery Progress Meter -->
+    <div class="delivery-progress" id="delivery-progress" hidden>
+      <p id="delivery-progress-text"></p>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="delivery-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Cart Body -->
+    <div class="cart-drawer-body" id="cart-drawer-body">
+      <!-- Empty Cart State -->
+      <div class="cart-empty" id="cart-empty">
+        <div class="empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7z" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+          </svg>
+        </div>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven&rsquo;t added anything yet. Explore our essentials to get started.</p>
+        <button type="button" class="btn btn-primary" id="continue-shopping-btn">Continue Shopping</button>
+      </div>
+
+      <!-- Populated Cart Table -->
+      <div class="cart-table-wrap" id="cart-table-wrap" hidden>
+        <table class="cart-table" aria-label="Shopping cart items">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col" class="col-qty">Quantity</th>
+              <th scope="col" class="col-total">Total</th>
+            </tr>
+          </thead>
+          <tbody id="cart-items-body">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Cart Footer Summary -->
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="mono-num">&#8377;0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="cart-delivery" class="mono-num">&#8377;0.00</span>
+        </div>
+        <div class="summary-row summary-grand-total">
+          <span>Grand Total</span>
+          <span id="cart-grand-total" class="mono-num">&#8377;0.00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="checkout-btn" disabled>
+        Proceed to Checkout
+      </button>
+      <div class="cart-footer-meta">
+        <button type="button" class="text-link-btn" id="clear-cart-btn" hidden>Clear Cart</button>
+        <span class="delivery-hint">Free delivery on orders &#8377;500+</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <dialog class="modal quickview-modal" id="quickview-modal" aria-labelledby="quickview-title">
+    <div class="modal-surface quickview-surface">
+      <button type="button" class="icon-btn modal-close-floating" id="quickview-close-btn" aria-label="Close product preview">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="quickview-grid" id="quickview-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Checkout Preview Modal (HTML Dialog) -->
+  <dialog class="modal checkout-modal" id="checkout-modal" aria-labelledby="checkout-modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <div>
+          <span class="demo-pill">Demonstration Only</span>
+          <h2 id="checkout-modal-title">Checkout Preview</h2>
+        </div>
+        <button type="button" class="icon-btn" id="checkout-close-btn" aria-label="Close checkout preview">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Checkout Preview Form View -->
+      <div class="modal-body" id="checkout-form-view">
+        <div class="demo-notice" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <p>
+            <strong>Demo Mode:</strong> No actual purchase, payment, or card details are collected or processed in this preview.
+          </p>
+        </div>
+
+        <div class="order-id-bar">
+          <span>Demo Order ID</span>
+          <strong id="checkout-order-id" class="mono-num">NOVA-0000</strong>
+        </div>
+
+        <section class="checkout-section" aria-labelledby="checkout-items-heading">
+          <h3 id="checkout-items-heading" class="checkout-subheading">Order Summary</h3>
+          <div class="checkout-table-wrap">
+            <table class="checkout-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col" class="num">Qty</th>
+                  <th scope="col" class="num">Unit</th>
+                  <th scope="col" class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="checkout-items-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="checkout-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal" class="mono-num">&#8377;0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="checkout-delivery" class="mono-num">&#8377;0.00</span>
+            </div>
+            <div class="summary-row summary-grand-total">
+              <span>Grand Total</span>
+              <span id="checkout-grand-total" class="mono-num">&#8377;0.00</span>
+            </div>
+          </div>
+        </section>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <h3 class="checkout-subheading">Optional Demo Customer Details</h3>
+          <p class="field-helper">All fields are optional. Do not enter real banking, UPI, or card information.</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="customer-name">Customer Name</label>
+              <input
+                type="text"
+                id="customer-name"
+                name="customerName"
+                placeholder="e.g., Aarav Sharma"
+                maxlength="80"
+                autocomplete="name"
+              />
+              <span class="field-error" id="error-name" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="customer-email">Email Address</label>
+              <input
+                type="email"
+                id="customer-email"
+                name="customerEmail"
+                placeholder="e.g., aarav@example.com"
+                maxlength="120"
+                autocomplete="email"
+              />
+              <span class="field-error" id="error-email" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="customer-address">Delivery Address</label>
+            <textarea
+              id="customer-address"
+              name="customerAddress"
+              rows="2"
+              placeholder="e.g., 42 Residency Road, Bengaluru 560025"
+              maxlength="240"
+              autocomplete="street-address"
+            ></textarea>
+            <span class="field-error" id="error-address" aria-live="polite"></span>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="checkout-cancel-btn">Close</button>
+            <button type="submit" class="btn btn-primary" id="confirm-demo-order-btn">
+              Confirm Demo Order
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Order Confirmation View -->
+      <div class="modal-body confirmation-view" id="checkout-confirmation-view" hidden>
+        <div class="confirm-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h3>Demo Order Confirmed</h3>
+        <p class="confirm-lead" id="confirm-lead">
+          Thank you for trying NOVA STORE. Your demonstration summary has been generated successfully.
+        </p>
+
+        <dl class="confirm-details">
+          <div>
+            <dt>Order ID</dt>
+            <dd id="confirm-order-id" class="mono-num">—</dd>
+          </div>
+          <div>
+            <dt>Items</dt>
+            <dd id="confirm-item-count">0</dd>
+          </div>
+          <div>
+            <dt>Total Amount</dt>
+            <dd id="confirm-total" class="mono-num">&#8377;0.00</dd>
+          </div>
+          <div id="confirm-customer-row" hidden>
+            <dt>Recipient</dt>
+            <dd id="confirm-customer"></dd>
+          </div>
+        </dl>
+
+        <div class="demo-notice confirm-disclaimer" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l7 4v6c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-4z" />
+            <polyline points="9 12 11 14 15.5 9.5" />
+          </svg>
+          <p>
+            <strong>No actual purchase or payment has taken place.</strong> This is a simulated order preview created solely for demonstration purposes.
+          </p>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-lg" id="confirm-done-btn">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
